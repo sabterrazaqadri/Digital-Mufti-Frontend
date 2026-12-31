@@ -24,6 +24,9 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
+// Only /admin needs the check, so run the middleware only there. The old
+// catch-all matcher invoked it for every public library, Quran and masla request
+// (and every crawler hit) just to return NextResponse.next().
 export const config = {
-  matcher: ["/((?!_next|api/auth|.*\\..*).*)"],
+  matcher: ["/admin/:path*"],
 };
